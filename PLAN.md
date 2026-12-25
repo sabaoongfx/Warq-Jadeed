@@ -5,6 +5,8 @@
 Written in Rust. Parley sets the text, krilla writes the PDF, and a Tauri window
 shows the interface from `mockup/`.
 
+Licensed under the GPL, version 3.
+
 ## Step 1: InPage converter (working)
 
 - [x] Read `.inp` files: text, formatting, pages, columns, tables, pictures
@@ -41,7 +43,6 @@ export a print-ready PDF without help.
 
 ## Open questions
 
-- Licence
 - Urdu first, or Urdu and Arabic equally from the start?
 - Who will test? Ideally working Urdu typesetters
 - Trademark check on the name, starting with IPO Pakistan

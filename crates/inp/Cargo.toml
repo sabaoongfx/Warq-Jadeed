@@ -4,6 +4,7 @@ description = "Reads InPage (.inp) documents: text, formatting, page layout and 
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
+license.workspace = true
 
 [dependencies]
 cfb = "0.10"

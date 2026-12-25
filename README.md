@@ -53,7 +53,11 @@ Tests on real documents: `WARQ_SAMPLES=folder cargo test`.
 
 ## Licence
 
-Not chosen yet. The InPage reader uses work from MIT-licensed projects; see
+[GNU General Public License, version 3](LICENSE). You may use, change and share
+Warq Jadeed; if you distribute your own version, share its source under the same
+licence.
+
+The fonts, and the parts based on other projects, keep their own licences: see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Independence
