@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warq Jadeed Converter</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Warq Jadeed <span lang="ur" dir="rtl">ورق جدید</span></h1>
+    <div id="adders">
+      <button id="add-files" type="button">Add files</button>
+      <button id="add-folder" type="button">Add a folder</button>
+      <button id="clear" type="button" hidden>Clear list</button>
+    </div>
+  </header>
+  <div id="empty">
+    <svg viewBox="0 0 120 140" aria-hidden="true"><path class="sheet" d="M14 6h64l28 28v100H14z"/><path class="fold" d="M78 6v28h28z"/><path class="rule" d="M34 54h56M50 72h40M34 90h56M62 108h28"/></svg>
+    <p><strong>Drop InPage files here</strong></p>
+    <p>Files ending in .inp, or a folder of them. The originals are never changed.</p>
+  </div>
+  <ul id="files" aria-label="Documents" hidden></ul>
+</main>
+<form id="options">
+  <fieldset>
+    <legend>Make</legend>
+    <label><input type="checkbox" name="format" value="pdf" checked> <span><b>PDF</b> the pages as laid out</span></label>
+    <label><input type="checkbox" name="format" value="docx"> <span><b>Word</b> text you can edit</span></label>
+    <label><input type="checkbox" name="format" value="html"> <span><b>Web page</b></span></label>
+    <label><input type="checkbox" name="format" value="txt"> <span><b>Plain text</b></span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Nastaliq letters</legend>
+    <label class="face"><input type="radio" name="font" value="Gulzar" checked> <span>Gulzar <i lang="ur" dir="rtl" class="gulzar">اردو کی کتاب</i></span></label>
+    <label class="face"><input type="radio" name="font" value="Noto Nastaliq Urdu"> <span>Noto <i lang="ur" dir="rtl" class="noto">اردو کی کتاب</i></span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Save in</legend>
+    <p id="where">The same folder as each document</p>
+    <button id="choose" type="button">Choose a folder</button>
+    <button id="beside" type="button" hidden>Use each document's folder</button>
+  </fieldset>
+  <div id="go">
+    <p id="status" role="status"></p>
+    <button id="convert" type="submit" disabled>Convert</button>
+  </div>
+</form>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

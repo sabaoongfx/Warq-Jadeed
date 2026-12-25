@@ -1,0 +1,23 @@
+[package]
+name = "warq-convert"
+description = "Converts InPage documents to PDF, Word, HTML and plain text"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[[bin]]
+name = "warq-convert"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+inp = { path = "../inp" }
+clap = { version = "4", features = ["derive"], optional = true }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff"] }
+krilla = "0.8"
+parley = "0.14"
+zip = { version = "6", default-features = false, features = ["deflate"] }

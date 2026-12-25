@@ -1,0 +1,56 @@
+@font-face { font-family: Gulzar; src: url(fonts/gulzar/Gulzar-Regular.ttf); }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url(fonts/noto/NotoNastaliqUrdu-Regular.ttf); }
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#fff, #161d1b); --panel: light-dark(#e9eeec, #202927); --line: light-dark(#b4bdb9, #43504c);
+  --ink: light-dark(#1d2826, #e6eeeb); --muted: light-dark(#52615d, #a3b3ae); --accent: light-dark(#0b6b5e, #5cc4b2);
+  --on-accent: light-dark(#fff, #0c1f1b); --hover: light-dark(#dbe6e2, #2c3835); --bad: light-dark(#a3281c, #ff9c8c);
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 290px;
+  background: var(--desk); color: var(--ink); font: 15px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif;
+}
+main { display: flex; flex-direction: column; overflow: hidden; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 18px; white-space: nowrap; }
+h1 span { font: 20px/1.9 Gulzar, serif; color: var(--accent); margin-inline-start: 6px; }
+#adders { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; color: inherit; background: var(--desk); border: 1px solid var(--line); border-radius: 6px; padding: 7px 13px; cursor: pointer; }
+button:hover { background: var(--hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; margin: 20px; border: 2px dashed var(--line); border-radius: 12px; }
+#empty svg { width: 104px; margin-bottom: 14px; }
+.sheet { fill: var(--desk); stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; }
+.fold { fill: var(--accent); }
+.rule { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+#empty p { margin: 2px 0; max-width: 40ch; color: var(--muted); }
+#empty strong { font-size: 20px; color: var(--ink); }
+.over #empty, .over #files { background: var(--hover); }
+#files { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+#files li { padding: 11px 20px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; }
+#files .name { font-weight: 600; overflow-wrap: anywhere; }
+#files .folder, #files .note { grid-column: 1; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+#files .side { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+#files .side button { padding: 4px 10px; font-size: 14px; }
+#files .bad { color: var(--bad); }
+#options { background: var(--panel); border-inline-start: 1px solid var(--line); padding: 16px 20px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+input { accent-color: var(--accent); width: 17px; height: 17px; margin: 2px 0 0; flex: none; }
+label b { font-weight: 600; }
+.face { align-items: center; padding: 0; }
+.face input { margin: 0; }
+.face span { flex: 1; display: flex; align-items: center; justify-content: space-between; }
+.face i { font-style: normal; font-size: 21px; line-height: 2.1; }
+.gulzar { font-family: Gulzar, serif; }
+.noto { font-family: "Noto Nastaliq Urdu", serif; font-size: 18px !important; }
+#where { margin: 0 0 8px; overflow-wrap: anywhere; color: var(--muted); }
+#go { margin-top: auto; }
+#status { margin: 0 0 8px; min-height: 1.45em; }
+#convert { width: 100%; padding: 12px; font-size: 16px; font-weight: 700; background: var(--accent); color: var(--on-accent); border-color: transparent; }
+#convert:disabled { opacity: .45; cursor: default; }
+@media (max-width: 720px) { body { grid-template-columns: minmax(0, 1fr) 240px; } }

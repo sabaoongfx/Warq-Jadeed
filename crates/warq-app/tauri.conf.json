@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Warq Jadeed Converter",
+  "identifier": "org.warqjadeed.converter",
+  "build": { "frontendDist": "../../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "Warq Jadeed Converter", "width": 980, "height": 680, "minWidth": 640, "minHeight": 520 }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self'; font-src 'self'" }
+  },
+  "bundle": { "active": true, "targets": ["deb", "appimage"], "icon": ["icons/icon.png"], "category": "Office" }
+}

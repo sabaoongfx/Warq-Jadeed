@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["crates/inp", "crates/warq-convert", "crates/warq-app"]
+default-members = ["crates/inp", "crates/warq-convert"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+
+[profile.dev]
+debug = 1
